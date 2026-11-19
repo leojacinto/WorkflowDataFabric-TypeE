@@ -28,7 +28,7 @@ The tables and their data are already in the app. You build the logic on top of 
 
 **Preparation**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#preparation-platform-configuration">2</a></td><td>Student</td><td><strong>Platform Configuration:</strong> Set the AI model provider, the scope and the <code>sn_aia.admin</code> role.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#preparation-initial-checks">3</a></td><td>Student</td><td><strong>Initial Check:</strong> Verify the Now Assist panel is accessible.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#preparation-platform-configuration">2</a></td><td>Student</td><td><strong>Platform Configuration:</strong> Set the AI model provider, the scope and the <code>sn_aia.admin</code> role.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#preparation-initial-checks">3</a></td><td>Student</td><td><strong>Initial Check:</strong> Verify the ServiceNow Otto panel is accessible.</td></tr></tbody></table>
 
 **Build with Build Agent**
 
@@ -115,7 +115,7 @@ Ensure the **AI model provider** is **Azure OpenAI** to so you have an experienc
 
 1.  Navigate to **All** > <mark style="color:green;">**a.)**</mark> type **AI Admin Hub** > <mark style="color:green;">**b.)**</mark> click on **Settings**.
 
-    <figure><img src="../.gitbook/assets/image.png" alt="" width="337"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ihub_ai_admin_hub_nav.png" alt="" width="337"><figcaption></figcaption></figure>
 2.  Go to <mark style="color:green;">**a.)**</mark> Manage AI models > Manage model providers then <mark style="color:green;">**b.)**</mark> click the **Model providers** tab (takes \~2 minutes to load) and <mark style="color:green;">**c.)**</mark> check whether the **Default model provider** column is <mark style="color:red;">**NOT**</mark> **Azure OpenAI** (e.g. **AWS Claude** or **Now LLM Service**). If it is NOT Azure OpenAI, click <mark style="color:green;">**d.)**</mark> **Edit model provider** (top right); else, skip to section **Preparation: Platform Configuration**. When you click **Edit model provider**, the screen will refresh and change its layout.
 
     <figure><img src="../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
@@ -133,7 +133,7 @@ Ensure the **AI model provider** is **Azure OpenAI** to so you have an experienc
 
 These are required preparation steps in platform level. These are cross configurations that affect instance behaviour (across applications).
 
-1. As **admin** user, this preparation section includes setting up of the scope, authorisation and Now Assist configurations.
+1. As **admin** user, this preparation section includes setting up of the scope, authorisation and AI Admin Hub configurations.
 2.  Ensure you are in the correct scope. Click on the <mark style="color:green;">**a.)**</mark> **scope** (globe icon) and <mark style="color:green;">**b.)**</mark> **Forecast Variance**.
 
     <figure><img src="../.gitbook/assets/sc_fund_exercise_scope.png" alt=""><figcaption></figcaption></figure>
@@ -160,9 +160,9 @@ These are required preparation steps in platform level. These are cross configur
 
 Verify the Now Assist panel is accessible.
 
-1.  If you have set up the Now Assist Panel correctly, you should see the Otto/sparkle icon on the top right.
+1.  If you have set up the ServiceNow Otto panel correctly, you should see the **ServiceNow Otto** icon (a sparkle) on the top right.
 
-    <figure><img src="../.gitbook/assets/sc_ihub_now_assist_panel.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ihub_otto_panel.png" alt=""><figcaption></figcaption></figure>
 
 ### Build with Build Agent
 
@@ -305,7 +305,7 @@ For this section: Open AI Agent Studio > Forecast Variance Integration Hub Trigg
     <figure><img src="../.gitbook/assets/sc_ihub_ai_studio_search.png" alt=""><figcaption></figcaption></figure>
 3. Click on **Define the specialty**. This shows all the instructions for this AI Agent created in plain English. The **List of steps** describes the sequence, purpose, and nuances of the tools configured, which are shown in the next section. No further action is required in this section.&#x20;
 
-<mark style="color:$warning;">**In case you have issues with Now Assist with Extract Cost Center step later:**</mark> You may need to refine step 1 with instructions along the lines of (and feel free to make adjustments): 1. **When a new entry is created in x\_snc\_forecast\_v\_0\_expense\_transaction\_event, you look up the cost center using "Extract Cost Center" tool. This is done by using the event ID which has a format that starts with EXP, something like EXP-2025-IT-002-1007-01.**
+<mark style="color:$warning;">**In case you have issues with ServiceNow Otto with Extract Cost Center step later:**</mark> You may need to refine step 1 with instructions along the lines of (and feel free to make adjustments): 1. **When a new entry is created in x\_snc\_forecast\_v\_0\_expense\_transaction\_event, you look up the cost center using "Extract Cost Center" tool. This is done by using the event ID which has a format that starts with EXP, something like EXP-2025-IT-002-1007-01.**
 
 <figure><img src="../.gitbook/assets/sc_ihub_define_specialty.png" alt=""><figcaption></figcaption></figure>
 
@@ -452,13 +452,13 @@ The agent reacts to new expense events, so remove the test event first and let t
 
 #### Walkthrough: Agent Runtime
 
-Look for the Now Assist badge. Open Now Assist chat. Expand to Modal view. Explore: the steps the agent ran, the cost center and vendor history, the budget analysis and the Finance Case link.
+Look for the ServiceNow Otto badge. Open ServiceNow Otto chat. Expand to Modal view. Explore: the steps the agent ran, the cost center and vendor history, the budget analysis and the Finance Case link.
 
-1. Look at the top right of any ServiceNow page. You will notice that there is a new **Now Assist badge**. This is the AI agent at work in the back end because the **Get Expense Event** subflow has created a record in the **Expense Transaction Event** table. Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> if the **Now Assist badge** does not appear, simply reload your page. <mark style="color:$warning;">**In some cases the badge won't load at all**</mark> so simply open Now Assist and look for new chats/correspondences. The agent can take a few minutes to start when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, test scenario **Review expense event EXP-2025-IT-002-1007-01** > **Run single test**.
+1. Look at the top right of any ServiceNow page. You will notice that there is a new **ServiceNow Otto badge**. This is the AI agent at work in the back end because the **Get Expense Event** subflow has created a record in the **Expense Transaction Event** table. Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> if the **ServiceNow Otto badge** does not appear, simply reload your page. <mark style="color:$warning;">**In some cases the badge won't load at all**</mark> so simply open Now Assist and look for new chats/correspondences. The agent can take a few minutes to start when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, test scenario **Review expense event EXP-2025-IT-002-1007-01** > **Run single test**.
 
 <figure><img src="../.gitbook/assets/sc_ihub_now_assist_badge_notification.png" alt=""><figcaption></figcaption></figure>
 
-2. This will open the **Now Assist** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
+2. This will open the **ServiceNow Otto** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
 
 <figure><img src="../.gitbook/assets/sc_ihub_now_assist_chat_expand.png" alt=""><figcaption></figcaption></figure>
 

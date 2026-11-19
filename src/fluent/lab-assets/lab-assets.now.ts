@@ -2559,3 +2559,23 @@ Record({
         image: Now.attach('./files/sc_mcp_fix_strategy_saved.png'),
     },
 })
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-ai-admin-hub-nav-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_ai_admin_hub_nav.png',
+        image: Now.attach('./files/sc_ihub_ai_admin_hub_nav.png'),
+    },
+})
+
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-otto-panel-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_otto_panel.png',
+        image: Now.attach('./files/sc_ihub_otto_panel.png'),
+    },
+})
+

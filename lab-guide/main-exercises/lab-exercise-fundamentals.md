@@ -30,6 +30,9 @@ The lab was tested on instances with these app versions or newer. Check yours in
 | ServiceNow AI Lens | ServiceNow AI Lens (`sn_ai_lens`) | 8.1.1 |
 | Flow Designer | Flow Designer - Designer (`sn_flow_designer`) | 30.0.7 |
 
+**SDK prerequisite.** Build Agent installs what it builds with the ServiceNow SDK that ships inside the Build Agent app, so there is nothing to install on your computer: the Build Agent and ServiceNow Studio minimum versions in the table above are the SDK requirement. If a Build Agent step ends with "Failed to upload XML files" or "invalid scope" (for example a `sys_element_mapping` file), your instance is older than the Build Agent you run. Check the versions in **All** > **Application Manager**, upgrade Build Agent and ServiceNow Studio to at least the table values (and the other apps if they are older), then start a new Build Agent conversation and send the prompt again.
+
+
 
 1.  Ensure you are at least in Zurich Patch 6. Go to **All** > type **stats.do** and hit Return/Enter ↵. Ensure that it is empty.
 
