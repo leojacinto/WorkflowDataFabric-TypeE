@@ -57,6 +57,10 @@ declare global {
                         table: 'sn_aia_agent'
                         id: '6a1f4bdf4da043b39900971b2129c34a'
                     }
+                    '6b4470b665325971540deb7daf4e8d62': {
+                        table: 'sys_public'
+                        id: '6b4470b665325971540deb7daf4e8d62'
+                    }
                     '6b9a0f05d51441f5bb4847b0c1544b2f': {
                         table: 'sys_hub_action_instance_v2'
                         id: '6b9a0f05d51441f5bb4847b0c1544b2f'
@@ -2864,6 +2868,10 @@ declare global {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '4f569b81ca524189b59acb5a25b2cac5'
                     }
+                    'lab-asset-sc-ihub-ai-admin-hub-nav-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '614ebda634af4e0b87548af09bf09947'
+                    }
                     'lab-asset-sc-ihub-alternate-trigger-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '1cabc348e3ea4c9e9f42b23610658238'
@@ -2935,6 +2943,10 @@ declare global {
                     'lab-asset-sc-ihub-now-assist-panel-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '17bedf1a0646491ab46167e18b707aff'
+                    }
+                    'lab-asset-sc-ihub-otto-panel-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: 'c6697b2982084184936d67f200705e08'
                     }
                     'lab-asset-sc-ihub-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -5405,6 +5417,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '079bccb7deb64e0cb743e9bcea27d8f0'
+                        key: {
+                            name: 'x_snc_forecast_v_0/scene-source.js.map'
+                        }
+                    },
+                    {
                         table: 'fx_price'
                         id: '07a07eb23bb6f61062f31831a3e45a71'
                         deleted: true
@@ -5437,6 +5456,13 @@ declare global {
                             id: 'a7218e0b3b15fa900ad1a021a3e45ad6'
                             table: 'var__m_sys_hub_step_ext_input_a7218e0b3b15fa900ad1a021a3e45ad6'
                             field: 'ValueB'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '08e6405bec144041bd146fe0d34c077a'
+                        key: {
+                            name: 'x_snc_forecast_v_0/demo-hub__considerations'
                         }
                     },
                     {
@@ -5600,6 +5626,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '0f1359dd8a9846d1812158cec19158ad'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__kafka-stream-connect'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0f778435664444fea4e5c64d38d9e38f'
                         key: {
@@ -5755,6 +5788,13 @@ declare global {
                             name: 'var__m_sys_hub_action_output_255f44c7556740189bb2feea4ea5b39b'
                             element: '__dont_treat_as_error__'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '13fbbb81fa7d4b58aad4cbf02efa1077'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__external-content-connector.js.map'
                         }
                     },
                     {
@@ -6116,6 +6156,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '252d4ccf2a7b41d8abbd241e5ee80762'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__external-content-connector'
+                        }
+                    },
+                    {
                         table: 'sn_aia_agent_config'
                         id: '261f46af3bee76500ad1a021a3e45a10'
                         deleted: true
@@ -6194,6 +6241,13 @@ declare global {
                         key: {
                             rest_message: '5e46e6003b0f3e500ad1a021a3e45a2c'
                             function_name: 'Default GET'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '281e61fb46cb426eaad23f51406d5b98'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__fundamentals'
                         }
                     },
                     {
@@ -6484,6 +6538,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '310c7238ebe7431ab4b2ab8aa6320300'
+                        key: {
+                            name: 'x_snc_forecast_v_0/conclusion__final-activity'
+                        }
+                    },
+                    {
                         table: 'sys_agent_access_role_configuration'
                         id: '3165cd4905fb422ea93accf24899a9e1'
                         key: {
@@ -6599,6 +6660,13 @@ declare global {
                         deleted: true
                         key: {
                             skill_id: '51dd47e73baaf6500ad1a021a3e45a33'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '36de838e180043bb82c3defc382bf9db'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__fundamentals.js.map'
                         }
                     },
                     {
@@ -6765,6 +6833,13 @@ declare global {
                                     name: 'admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '3e811dee07cb4747b36bdee649878e49'
+                        key: {
+                            name: 'x_snc_forecast_v_0/home'
                         }
                     },
                     {
@@ -7006,6 +7081,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '4641a940da2742da8b21b667f7006049'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__mcp-server-client'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '467ea69592544d0c890dcff8338f6fba'
+                        key: {
+                            name: 'x_snc_forecast_v_0/conclusion__key-takeaways.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '46cbf4b2bff04f1f95167a95040276ed'
                         key: {
@@ -7056,6 +7145,13 @@ declare global {
                         key: {
                             name: 'x_snc_forecast_v_0_expense_transactions'
                             element: 'approved_by'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '492f54ebe1b546dcb60e21d94cf8817b'
+                        key: {
+                            name: 'x_snc_forecast_v_0/troubleshooting.js.map'
                         }
                     },
                     {
@@ -7225,6 +7321,13 @@ declare global {
                             name: 'x_snc_forecast_v_0_variance_task'
                             element: 'assignee'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '4f21f8dc344b47d69a808146cc604a37'
+                        key: {
+                            name: 'x_snc_forecast_v_0/diagrams.js.map'
                         }
                     },
                     {
@@ -7458,6 +7561,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '5762d624fc084bb990c540c5fab0ff11'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__kafka-stream-connect.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5906739f155642cb8864ef5a19863daf'
                         deleted: true
@@ -7531,6 +7641,13 @@ declare global {
                         key: {
                             name: 'x_snc_forecast_v_0_expense_transaction_event'
                             element: 'vendor'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '5c14a31724c64aa6a1fd4c3b58966493'
+                        key: {
+                            name: 'x_snc_forecast_v_0/conclusion__key-takeaways'
                         }
                     },
                     {
@@ -8394,7 +8511,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: '775fd2258ecd483b8333ca9c4d1afb6b'
-                        deleted: false
+                        deleted: true
                         key: {
                             application_file: '45d838ba91a75970fcee4ab1e1cd7a84'
                             source_artifact: '85485b4b7943448e81ef47747dcaa9ee'
@@ -8783,7 +8900,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact'
                         id: '85485b4b7943448e81ef47747dcaa9ee'
-                        deleted: false
+                        deleted: true
                         key: {
                             name: 'aiux-source 45d838ba91a75970fcee4ab1e1cd7a84'
                         }
@@ -9147,6 +9264,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '90591c92aa26496f950eea9ad72a490a'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__lens-and-document-intelligence'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '90610e4b3b15fa900ad1a021a3e45a5d'
                         deleted: true
@@ -9191,6 +9315,13 @@ declare global {
                         deleted: true
                         key: {
                             name: 'Build Agent Studio Skills'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '92059ce2199a4e959453864df07f1215'
+                        key: {
+                            name: 'x_snc_forecast_v_0/diagrams'
                         }
                     },
                     {
@@ -9343,6 +9474,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '9b051d200ac64e558f4a90f5d5db4c5c'
+                        key: {
+                            name: 'x_snc_forecast_v_0/conclusion__final-activity.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '9b55894a47585710037d0fadf26d43a5'
                         deleted: true
@@ -9385,6 +9523,13 @@ declare global {
                         key: {
                             action_status_metadata_id: '459537d43bda365062f31831a3e45a55'
                             order: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '9e7082473b38472194e7e0a156227818'
+                        key: {
+                            name: 'x_snc_forecast_v_0/troubleshooting'
                         }
                     },
                     {
@@ -9520,6 +9665,20 @@ declare global {
                             name: 'var__m_sys_hub_action_input_04c042c73b15fa900ad1a021a3e45ab7'
                             element: 'valuea'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'a40a2e1694384eb59d966ce513b31c64'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__zero-copy-connectors.js.map'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'a4c91291138244b6be3a06905c670b4a'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__mcp-server-client.js.map'
                         }
                     },
                     {
@@ -10486,6 +10645,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'bc23f81d3da3444b8f0179cd3a814fca'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__lens-and-document-intelligence.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_hub_flow_input'
                         id: 'bc5b64973b91be900ad1a021a3e45a57'
                         deleted: true
@@ -10734,6 +10900,13 @@ declare global {
                         key: {
                             application_file: 'e5e362ffd0fd4c489a8c85bc967da6f7'
                             source_artifact: '2f94369ac338497bbfd65986d0655d20'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'c4ee69afd7654c06b0645cee044a77fb'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__integration-hub'
                         }
                     },
                     {
@@ -11141,6 +11314,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'd3eef197b3c04d3194b2dd37ead73fcf'
+                        key: {
+                            name: 'x_snc_forecast_v_0/home.js.map'
+                        }
+                    },
+                    {
                         table: 'sn_aia_agent_tool_m2m'
                         id: 'd45c02ad873e4deda1aaeaf5f27ea5ed'
                         deleted: true
@@ -11277,6 +11457,13 @@ declare global {
                             name: 'var__m_sys_hub_flow_input_9565cd4a47585710037d0fadf26d439a'
                             element: 'event_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'd9e2fb783cb84cd2a3799e9572209eed'
+                        key: {
+                            name: 'x_snc_forecast_v_0/scene-source'
                         }
                     },
                     {
@@ -12069,6 +12256,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'f4f3e1d733214305a6bd574ee78ccfa5'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__zero-copy-connectors'
+                        }
+                    },
+                    {
                         table: 'sys_ui_page'
                         id: 'f558b774c2a748f597f96276dcf0fd40'
                         deleted: true
@@ -12232,6 +12426,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'fbe3bce59769401388e6b2458ed9dc7f'
+                        key: {
+                            name: 'x_snc_forecast_v_0/exercises__integration-hub.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'fc5471ea3b7a3a5062f31831a3e45a85'
                         deleted: true
@@ -12289,6 +12490,13 @@ declare global {
                         deleted: true
                         key: {
                             name: 'x_snc_forecast_v_0.expense_transactions_user'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'fd5658b7c85e4474b31e3954e3bc7fcf'
+                        key: {
+                            name: 'x_snc_forecast_v_0/demo-hub__considerations.js.map'
                         }
                     },
                     {
