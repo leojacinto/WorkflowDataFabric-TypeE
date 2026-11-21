@@ -7,6 +7,8 @@ export const x_snc_forecast_v_0_variance_task = Table({
     extends: 'task',
     label: 'Variance Task',
     name: 'x_snc_forecast_v_0_variance_task',
+    allowWebServiceAccess: true,
+    actions: { read: true, create: true, update: true, delete: false },
     schema: {
         expense_transaction_event: ReferenceColumn({
             attributes: {

@@ -13,6 +13,8 @@ export const x_snc_forecast_v_0_expense_transactions = Table({
     ],
     label: 'Expense Transactions',
     name: 'x_snc_forecast_v_0_expense_transactions',
+    allowWebServiceAccess: true,
+    actions: { read: true, create: true, update: true, delete: false },
     schema: {
         expense_date: DateColumn({
             maxLength: 40,

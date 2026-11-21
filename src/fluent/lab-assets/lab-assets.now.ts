@@ -3,6 +3,8 @@ import { Table, StringColumn, BasicImageColumn, Record } from '@servicenow/sdk/c
 export const x_snc_forecast_v_0_lab_asset = Table({
     label: 'Lab Asset',
     name: 'x_snc_forecast_v_0_lab_asset',
+    allowWebServiceAccess: true,
+    actions: { read: true, create: true, update: true, delete: false },
     schema: {
         name: StringColumn({ mandatory: true, maxLength: 100 }),
         image: BasicImageColumn({ maxLength: 100 }),

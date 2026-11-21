@@ -13,6 +13,8 @@ export const x_snc_forecast_v_0_cost_center_budget_history = Table({
     ],
     label: 'Cost Center Budget History',
     name: 'x_snc_forecast_v_0_cost_center_budget_history',
+    allowWebServiceAccess: true,
+    actions: { read: true, create: true, update: true, delete: false },
     schema: {
         cost_center_description: StringColumn({
             maxLength: 40,

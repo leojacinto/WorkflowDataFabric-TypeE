@@ -13,6 +13,8 @@ export const x_snc_forecast_v_0_expense_transaction_event = Table({
     ],
     label: 'Expense Transaction Event',
     name: 'x_snc_forecast_v_0_expense_transaction_event',
+    allowWebServiceAccess: true,
+    actions: { read: true, create: true, update: true, delete: false },
     schema: {
         business_unit: StringColumn({
             attributes: {
