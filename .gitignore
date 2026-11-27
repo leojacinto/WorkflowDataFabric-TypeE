@@ -58,3 +58,7 @@ src/plugin-xmls/
 src/client/content/images/
 src/client/content/images-index.ts
 src/client/virtual-on/scene-source.ts
+
+# local credential files, never commit
+curlauth.cfg
+**/curlauth.cfg
