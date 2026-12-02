@@ -757,3 +757,32 @@ body {
   cursor: pointer;
   text-decoration: underline;
 }
+
+.lab-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.lab-card {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.lab-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--lab-text);
+}
+
+.lab-card-body {
+  margin: 0;
+  color: var(--lab-text);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}

@@ -74,22 +74,9 @@ const ALL_COURSES = [
   }
 ];
 
-const ALL_DEPENDENCY_ROWS: [string, string][] = [
-  ["Zero Copy Connector for SQL", "2.0.0"],
-  ["Zero Copy Connector for ERP", "8.0.14"],
-  ["External Content Connectors for SharePoint Online", "4.1.7"],
-  ["Workflow Studio", "28.1.4"],
-  ["Now Assist Skill Kit", "6.0.7"],
-  ["MCP Server", "1.0.0"],
-  ["MCP Client", "1.0.7"],
-  ["Lens", "2.0.0"],
-  ["Document Intelligence", "7.1.5"]
-];
-
 // The clab variant has no External Content Connector exercise.
 const OUTCOME_BULLETS = IS_CLAB ? ALL_OUTCOME_BULLETS.filter(([t]) => t !== "External Content Connector") : ALL_OUTCOME_BULLETS;
 const COURSES = IS_CLAB ? ALL_COURSES.filter((c) => !/External Content Connectors/.test(c.course)) : ALL_COURSES;
-const DEPENDENCY_ROWS = IS_CLAB ? ALL_DEPENDENCY_ROWS.filter(([t]) => !/External Content Connectors/.test(t)) : ALL_DEPENDENCY_ROWS;
 
 const CREDITS: [string, string][] = [
   ["Krithiga Velmurugan", "https://www.linkedin.com/in/krithiga-velmurugan-306757159/"],
@@ -117,7 +104,6 @@ export default function Home({
       <VirtualOn />
 
       <header className="lab-titleblock">
-        <span className="lab-tag lab-tag--section">APAC AI End-to-End Lab</span>
         <h2 className="lab-h1">Workflow Data Fabric</h2>
         <p className="lab-p">
           Building integrations and agents to scale financial intelligence
@@ -215,8 +201,8 @@ export default function Home({
         <figure className="lab-figure">
           <img
             className="lab-img"
-            src={asset("sc_readme_hero.png")}
-            alt="Illustration of the completed Workflow Data Fabric solution"
+            src={asset("sc_ihub_agent_canvas.png")}
+            alt="Forecast Variance QC agent with its tools and the Workflow Data Fabric capabilities behind them"
           />
         </figure>
 
@@ -394,28 +380,6 @@ export default function Home({
           environments and connectivity that may not be available in a standard
           PDI; this is best run as a guided workshop.
         </p>
-
-        <h4 className="lab-h4">ServiceNow dependencies</h4>
-        <p className="lab-p">
-          Before attempting these exercises, ensure you have access and license
-          entitlements to the following:
-        </p>
-        <table className="lab-table">
-          <thead>
-            <tr>
-              <th>Component needed</th>
-              <th>Required version, Zurich Patch 4 recommended</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DEPENDENCY_ROWS.map(([component, version]) => (
-              <tr key={component}>
-                <td>{component}</td>
-                <td>{version}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
 
         <h4 className="lab-h4">About the author</h4>
         <p className="lab-p">

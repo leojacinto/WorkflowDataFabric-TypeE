@@ -2581,3 +2581,165 @@ Record({
     },
 })
 
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-search-results-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_search_results.png',
+        image: Now.attach('./files/sc_xcc_search_results.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-otto-assistant-designer-list-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_otto_assistant_designer_list.png',
+        image: Now.attach('./files/sc_xcc_otto_assistant_designer_list.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-otto-add-search-source-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_otto_add_search_source.png',
+        image: Now.attach('./files/sc_xcc_otto_add_search_source.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-otto-search-source-table-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_otto_search_source_table.png',
+        image: Now.attach('./files/sc_xcc_otto_search_source_table.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-otto-search-result-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_otto_search_result.png',
+        image: Now.attach('./files/sc_xcc_otto_search_result.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-xcc-crawl-history-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_xcc_crawl_history.png',
+        image: Now.attach('./files/sc_xcc_crawl_history.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-agent-canvas-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_agent_canvas.png',
+        image: Now.attach('./files/sc_ihub_agent_canvas.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-zcc-pg-needs-config-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_zcc_pg_needs_config.png',
+        image: Now.attach('./files/sc_zcc_pg_needs_config.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-ba-result-3-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_ba_result_3.png',
+        image: Now.attach('./files/sc_ihub_ba_result_3.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-mcp-aia-canvas-run-test-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_mcp_aia_canvas_run_test.png',
+        image: Now.attach('./files/sc_mcp_aia_canvas_run_test.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-subflow-test-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_subflow_test.png',
+        image: Now.attach('./files/sc_ihub_subflow_test.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-subflow-execution-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_subflow_execution.png',
+        image: Now.attach('./files/sc_ihub_subflow_execution.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-subflow-response-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_subflow_response.png',
+        image: Now.attach('./files/sc_ihub_subflow_response.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-subflow-get-expense-event-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_subflow_get_expense_event.png',
+        image: Now.attach('./files/sc_ihub_subflow_get_expense_event.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-action-steps-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_action_steps.png',
+        image: Now.attach('./files/sc_ihub_action_steps.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-action-outputs-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_action_outputs.png',
+        image: Now.attach('./files/sc_ihub_action_outputs.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-agent-runtime-result-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_agent_runtime_result.png',
+        image: Now.attach('./files/sc_ihub_agent_runtime_result.png'),
+    },
+})
+
+Record({
+    $id: Now.ID['lab-asset-sc-ihub-studio-delete-event-png'],
+    table: 'x_snc_forecast_v_0_lab_asset',
+    data: {
+        name: 'sc_ihub_studio_delete_event.png',
+        image: Now.attach('./files/sc_ihub_studio_delete_event.png'),
+    },
+})

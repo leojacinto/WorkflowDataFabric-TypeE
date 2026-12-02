@@ -243,6 +243,7 @@ export const LAB_ATTACHMENTS: Record<string, string> = {
     "sc_xcc_prep_email_roles_edit.png": '2409e615b14fbd53ee2aa81729c434f6',
     "sc_xcc_prep_save.png": 'a24356e3bf1568ae4d79dbe46152144e',
     "sc_xcc_response_detail.png": 'eb508c5e98b172337d41dc7f0ff6f121',
+    "sc_xcc_search_results.png": '75cb9de571726e9d397d0f638aa09284',
     "sc_xcc_select_source_sharepoint.png": '5369f7d4e9cbc5cb1a61eabcd0808261',
     "sc_xcc_xcc_home.png": '48227bf6785fc56cf43a55bf297a5fa3',
     "sc_zcc_agent_studio_nav.png": '3b314be40bd2fcf56c17f6a4dd1fd62c',

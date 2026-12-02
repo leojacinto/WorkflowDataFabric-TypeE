@@ -22,14 +22,16 @@ const OPTIONS: { value: Approach; label: string; blurb: string }[] = [
 export default function ApproachSwitch({
     value,
     onChange,
+    title = 'Choose your approach',
 }: {
     value: Approach
     onChange: (a: Approach) => void
+    title?: string
 }) {
     return (
         <section className="lab-approach" aria-labelledby="lab-approach-title">
             <h3 id="lab-approach-title" className="lab-approach-title">
-                Choose your approach
+                {title}
             </h3>
             <div className="lab-approach-options" role="radiogroup" aria-labelledby="lab-approach-title">
                 {OPTIONS.map(o => (

@@ -100,7 +100,7 @@ graph TB
 
 > **Color Legend:** 🟡 Now Assist | 🟢 Platform | 🟣 Workflow Data Fabric | 🔵 External Systems | ⚪ User Interaction
 >
-> [📊 View High-Resolution Diagram](https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/dataflow_lens_document_intelligence.png)
+> [📊 View High-Resolution Diagram](../.gitbook/assets/dataflow_lens_document_intelligence.png)
 
 ### Document Intelligence
 
@@ -204,7 +204,15 @@ You can let Build Agent set the three properties for you, without switching scop
     ```
 2.  Click **Approve**. You should see all three properties at **0.01**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ldi_ba_props.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ldi_ba_props.png" alt="" width="420"><figcaption></figcaption></figure>
+
+#### Hands-on: Activate the Document Intelligence flows
+
+The two Document Intelligence flows arrive inactive when you install the lab update set. Activate them before the runtime exercise.
+
+1. Navigate to **All** > type **Workflow Studio** and open it.
+2. Click **Flows** and search for **DocIntel**. Open **DocIntel Task Processing Flow - Expense Transaction Event - Process** and **DocIntel Extract Values Flow - Expense Transaction Event - Extract**.
+3. In each flow click **Activate** and confirm. The **Active** column shows **true** for both.
 
 #### Hands-on: Document Intelligence Runtime
 
@@ -252,7 +260,7 @@ You can let Build Agent create the task and attach the invoice for you.
     ```
 2.  Click **Approve**. You should see the new task in **Work in Progress** with the invoice attached. Document Intelligence then reads it and the agent takes over.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ldi_ba_runtime.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ldi_ba_runtime.png" alt="" width="420"><figcaption></figcaption></figure>
 
 #### Hands-on (Build Agent option, optional): Set the Owner on Expense Events
 

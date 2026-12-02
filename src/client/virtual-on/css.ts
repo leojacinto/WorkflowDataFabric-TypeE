@@ -143,7 +143,8 @@ p {
   color: var(--reference-dim);
 }
 
-#theme-toggle {
+#theme-toggle,
+#pause-toggle {
   position: absolute;
   z-index: 3;
   top: 4.5cqw;
@@ -159,7 +160,10 @@ p {
   transition: color .25s ease, background .25s ease, border-color .25s ease;
 }
 
-#theme-toggle:hover { color: var(--cyan); border-color: var(--cyan); }
+#pause-toggle { top: 8cqw; }
+
+#theme-toggle:hover,
+#pause-toggle:hover { color: var(--cyan); border-color: var(--cyan); }
 
 [hidden] { display: none !important; }
 `

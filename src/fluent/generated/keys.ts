@@ -3540,6 +3540,10 @@ declare global {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '96f2ab014afb4cfdac75e591acef0a67'
                     }
+                    'lab-asset-sc-xcc-search-results-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '529bedc6e9e6484aaec3df9d6971d848'
+                    }
                     'lab-asset-sc-xcc-select-source-sharepoint-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: 'ef300fe2c7984430a3a15b2a6397ddfc'
@@ -3715,6 +3719,61 @@ declare global {
                     studio_skills_assistant_agent_acl: {
                         table: 'sys_security_acl'
                         id: 'b119a3a707334b798092473bf93f298b'
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-null': {
+                        table: 'sys_df_data_dictionary'
+                        id: '2054fffca5d64ac78833f41e3355c92d'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-actual-amount-usd': {
+                        table: 'sys_df_data_dictionary'
+                        id: '246f177660fe4d1a848a5ce4729f63ef'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-baseline-amount-usd': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'e7a8bb0e332a4319a44e35bbf340b0df'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-cost-center': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'e8510aed117149aab8495b61bc01fdb3'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-fiscal-year': {
+                        table: 'sys_df_data_dictionary'
+                        id: '16c728acc616430eb1a52023ca479a27'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-forecast-source': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'a79e33816c3c4b828a2ac27d33252103'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-gl-account': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'd45599e2a72d4ff1a75d8bdb941c4383'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-last-updated': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'eef513366cea413f99e2cba787023bd5'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-period': {
+                        table: 'sys_df_data_dictionary'
+                        id: '52267e16389c44369de32d711e07b072'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-variance': {
+                        table: 'sys_df_data_dictionary'
+                        id: '0876910a315b43a796332c0a5196182b'
+                        deleted: true
+                    }
+                    'sys-df-data-dictionary-x-snc-forecast-v-0-df-cc-summary-u-variance-percent': {
+                        table: 'sys_df_data_dictionary'
+                        id: 'dbc54b3988aa4241aa7d113e7f44ce20'
+                        deleted: true
                     }
                     'virtual-on/square.css': {
                         table: 'sys_ux_theme_asset'
@@ -5208,7 +5267,6 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact'
                         id: '00d345c40b8845c6a8c2d0519400c064'
-                        deleted: true
                         key: {
                             name: 'x_snc_forecast_v_0_wdf_lab.do - BYOUI Files'
                         }
@@ -12126,7 +12184,6 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: 'f172cab24f2a48bfac40103f9e43dfce'
-                        deleted: true
                         key: {
                             endpoint: 'x_snc_forecast_v_0_wdf_lab.do'
                         }

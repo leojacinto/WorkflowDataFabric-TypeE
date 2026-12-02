@@ -125,7 +125,7 @@ graph TB
 
 > **Color Legend:** 🟡 Now Assist | 🟢 Platform | 🟣 Workflow Data Fabric | 🔵 External Systems | ⚪ User Interaction
 >
-> [📊 View High-Resolution Diagram](https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/dataflow_zero_copy_connectors.png)
+> [📊 View High-Resolution Diagram](../.gitbook/assets/dataflow_zero_copy_connectors.png)
 
 In this version of the lab, the agent you built in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md) reads the cost center budget from the local Cost Center Budget History table. The zero copy tables you set up here show where that data lives in the source systems; pointing the agent at them is a planned extension.
 
@@ -195,7 +195,7 @@ You can let Build Agent clone the model for you.
 
 > **Using Build Agent:** go to ServiceNow Studio, open the **Forecast Variance** app, click **Build Agent** (diamond icon) > **New conversation**, then paste the prompt. Build Agent shows each script before running it; click **Approve**. If it asks you a question, answer it in the chat. If you see a 401 error, reload the page and send the prompt again.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_ba_new_conversation.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_ba_new_conversation.png" alt="" width="420"><figcaption></figcaption></figure>
 1.  Paste this prompt and send it.
 
     ```
@@ -214,7 +214,7 @@ You can let Build Agent clone the model for you.
     ```
 2.  Click **Approve**. You should see the new model in **Forecast Variance** with system **S4D**, and counts that match the source (3, 29, 327, 48, 48, 29).
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_ba_approve.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_ba_approve.png" alt="" width="420"><figcaption></figcaption></figure>
 
 #### Walkthrough: Explore ZCC for ERP BAPI Entity
 
@@ -268,39 +268,45 @@ Navigate to Zero Copy Connectors. Review the established PostgreSQL connection.
 
 1.  Navigate to **All** > <mark style="color:green;">**a.)**</mark> type **Zero Copy Connectors** > <mark style="color:green;">**b.)**</mark> click **Zero Copy Connectors (Workflow Data Fabric)**. This opens the **Zero Copy Connector Hub**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_nav.png" alt="" width="320"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_nav.png" alt="" width="320"><figcaption></figcaption></figure>
 2.  Go to **Established connections** > **Forecast Variance Postgres**. <mark style="color:red;">**Note:**</mark> this connection is configured specifically for instances used in ServiceNow-led labs.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_established.png" alt="" width="560"><figcaption></figcaption></figure>
-3.  The **Connection details** tab shows how the connection is configured: <mark style="color:green;">**a.)**</mark> a JDBC URL to the Neon database and <mark style="color:green;">**b.)**</mark> the read-only user **wdf\_lab\_reader**. No action needs to be done for this step.
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_established.png" alt="" width="560"><figcaption></figcaption></figure>
+3.  The connection arrives empty, so it shows **Needs configuration**. Ask your lab facilitator for the connection details (**Connection URL**, **Username** and **Password**, whichever is not filled in). Open the **Connection details** tab, click **Edit** and enter them. Click **Save and connect**, then **Continue**. The status changes from **Needs configuration** to connected.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_connection_details.png" alt="" width="560"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_needs_config.png" alt="" width="560"><figcaption></figcaption></figure>
+
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_connection_details.png" alt="" width="560"><figcaption></figcaption></figure>
 
 #### Hands-on: Configure Column Mappings
 
 Create a data fabric table from lab\_cc\_summary. Set Cost Center as a Reference field to the ERP extraction table. Set GL Account as primary key.
 
+If the **Data assets** tab shows an error the first time you open it, click **Refresh assets** and wait until the list loads.
+
 1.  Go to <mark style="color:green;">**a.)**</mark> **Data assets** > <mark style="color:green;">**b.)**</mark> **public**, and beside **lab\_cc\_summary** <mark style="color:green;">**c.)**</mark> click **Create data fabric table**. This screen lists the tables in the database; this lab uses only **lab\_cc\_summary**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_data_assets.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_data_assets.png" alt=""><figcaption></figcaption></figure>
 2.  Enter the <mark style="color:green;">**a.)**</mark> **Label**, e.g. **cc\_summ\_\<your initials>**. The <mark style="color:green;">**b.)**</mark> **Name** is filled in for you, e.g. **x\_snc\_forecast\_v\_0\_df\_cc\_summ\_lfr**, and must stay at 40 characters or fewer. Check that <mark style="color:green;">**c.)**</mark> **Application scope** shows **Forecast Variance**, then click **Continue**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_df_label.png" alt="" width="560"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_df_label.png" alt="" width="560"><figcaption></figcaption></figure>
 3.  Tick the box beside **Name** to map all 10 columns to the data fabric table. You can also pick only the columns you need, which makes the table load faster.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_select_columns.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_select_columns.png" alt=""><figcaption></figcaption></figure>
 4.  For **cost\_center**, change <mark style="color:green;">**a.)**</mark> **Type** from **String** to **Reference** (at the end of the list), then click <mark style="color:green;">**b.)**</mark> **Set Reference**. A **Reference** field points to a record in another table, so each cost center links to its master data from SAP.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_cost_center_reference.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_cost_center_reference.png" alt=""><figcaption></figcaption></figure>
 5.  Set <mark style="color:green;">**a.)**</mark> **Table** to **SAP Cost Center** (**sn\_erp\_integration\_cost\_center**, which you set up in the ZCC for ERP exercise) and <mark style="color:green;">**b.)**</mark> **Reference key** to **Cost Center**, then click <mark style="color:green;">**c.)**</mark> **Set Reference**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_set_reference.png" alt="" width="444"><figcaption></figcaption></figure>
+    If the **Reference key** list stays empty, your instance has no SAP Cost Center table yet: click **Cancel**, leave **cost\_center** as **String**, and continue with the next step. The rest of the exercise works the same.
+
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_set_reference.png" alt="" width="444"><figcaption></figcaption></figure>
 6.  Turn on <mark style="color:green;">**a.)**</mark> **Primary** for **gl\_account**, then click <mark style="color:green;">**b.)**</mark> **Finish**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_primary_key.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_primary_key.png" alt=""><figcaption></figcaption></figure>
 7.  In the **Primary key defined** dialog, click **Confirm**. A primary key lets ServiceNow tell the source rows apart, and it can't be removed later.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_confirm_pk.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_confirm_pk.png" alt="" width="420"><figcaption></figcaption></figure>
 
 #### Walkthrough: Open Data Fabric Table
 
@@ -308,10 +314,10 @@ View the data fabric table you created and open its contents.
 
 1.  Your table now shows under **lab\_cc\_summary**. Click <mark style="color:green;">**a.)**</mark> the three vertical dots > <mark style="color:green;">**b.)**</mark> **Open list**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_open_list.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_open_list.png" alt=""><figcaption></figcaption></figure>
 2.  The list shows all 24 rows, read from PostgreSQL when you open it. The data stays in the source database; nothing is copied into ServiceNow.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_df_list.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_zcc_pg_df_list.png" alt=""><figcaption></figcaption></figure>
 3.  Congratulations! You have set up the integration to a Cloud Data Warehouse using Zero Copy Connector for SQL.
 
 #### Hands-on (Build Agent option): Give the Agent the PostgreSQL Data
@@ -345,8 +351,8 @@ The **Forecast Variance \<your initials>** agent you built in [Lab Exercise: Int
 1.  Navigate to All > <mark style="color:green;">**a.)**</mark> type **AI Agent Studio** > <mark style="color:green;">**b.)**</mark> click on **Agentic Solutions**.
 
     <figure><img src="../.gitbook/assets/sc_mcp_aia_agentic_solutions_nav.png" alt=""><figcaption></figcaption></figure>
-2.  Select the **AI agents** tab, type **Forecast Variance** in **Search** and click your agent **Forecast Variance \<your initials>**. The agent opens as a canvas. Click **Run test**.
-3.  In the **Run a test** dialog, <mark style="color:green;">**a.)**</mark> keep **Single test** selected, under <mark style="color:green;">**b.)**</mark> **Test scenario** pick **Review expense event EXP-2025-IT-002-1007-01** (or type it under **or write your own**) and <mark style="color:green;">**c.)**</mark> click **Run single test**. The event has to exist first; see **Hands-on: Flow Execution** in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md).
+2.  On the **Agentic Solutions** page select the **AI agents** tab, type **Forecast Variance** in **Search** and click **Forecast Variance \<your initials>**, the agent you built in the Integration Hub exercise (not **Forecast Variance Neon MCP Lab**, that one belongs to the MCP exercise). The agent opens as a canvas that shows its tools: **Extract Cost Center**, **Search for Cost Center History**, **Search for Expense Transactions History** and **Budget Variance Analysis**. At the top right of the canvas click **Run test**.
+3.  In the **Run a test** dialog the **Your test subject** line shows **Forecast Variance \<your initials>**. <mark style="color:green;">**a.)**</mark> Keep **Single test** selected, under <mark style="color:green;">**b.)**</mark> **Test scenario** pick **Review expense event EXP-2025-IT-002-1007-01** (or type it under **or write your own**) and <mark style="color:green;">**c.)**</mark> click **Run single test**. The screenshot below was taken on another agent of this lab, the dialog is the same for yours. The event has to exist first; see **Hands-on: Flow Execution** in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md).
 
     <figure><img src="../.gitbook/assets/sc_mcp_aia_run_test_dialog.png" alt=""><figcaption></figcaption></figure>
 4.  The **Trace log** opens on the right and shows each tool as it runs: **Extract Cost Center**, **Search for Cost Center History**, **Search for Expense Transactions History**, **Search for Cost Center Summary** (if you added it) and **Budget Variance Analysis**. Budget Variance Analysis can take a few minutes when the instance is busy. Wait until the test shows **Completed**.

@@ -26,10 +26,7 @@ export interface NavSection {
 export const MAIN_EXERCISES: TocItem[] = [
     {
         path: '/exercises/fundamentals',
-        title: 'Install Lab Dependencies',
-        difficulty: 'Beginner',
-        aiAgents: false,
-        duration: '30 minutes',
+        title: 'Lab Dependencies',
         built: true,
     },
     {
@@ -82,7 +79,7 @@ export const CONCLUSION: TocItem[] = [
     { path: '/conclusion/final-activity', title: 'Final Activity' },
 ]
 
-export const HUNGRY_FOR_MORE: TocItem[] = [
+export const HUNGRY_FOR_MORE: TocItem[] = IS_CLAB ? [] : [
     {
         path: '/exercises/kafka-stream-connect',
         title: 'Lab Exercise: Stream Connect for Apache Kafka Lab',
@@ -92,10 +89,12 @@ export const HUNGRY_FOR_MORE: TocItem[] = [
     },
 ]
 
-export const DEMO_HUB: TocItem[] = [
-    { path: '/demo-hub/considerations', title: 'Demo Hub Preparations' },
-    { path: '/demo-hub/for-facilitators', title: 'For Lab Facilitators' },
-]
+export const DEMO_HUB: TocItem[] = IS_CLAB
+    ? [{ path: '/demo-hub/for-facilitators', title: 'For Lab Facilitators' }]
+    : [
+          { path: '/demo-hub/considerations', title: 'Demo Hub Preparations' },
+          { path: '/demo-hub/for-facilitators', title: 'For Lab Facilitators' },
+      ]
 
 export const NAV: NavSection[] = [
     { id: 'home', icon: 'home', title: 'Overview', path: '/home' },
@@ -113,12 +112,16 @@ export const NAV: NavSection[] = [
         items: EXTENDED_EXERCISES,
     },
     { id: 'conclusion', icon: 'flag', title: 'Conclusion', items: CONCLUSION },
-    {
-        id: 'hungry',
-        icon: 'rocketship',
-        title: 'Hungry for more?',
-        items: HUNGRY_FOR_MORE,
-    },
+    ...(IS_CLAB
+        ? []
+        : [
+              {
+                  id: 'hungry',
+                  icon: 'rocketship',
+                  title: 'Hungry for more?',
+                  items: HUNGRY_FOR_MORE,
+              } as NavSection,
+          ]),
     {
         id: 'troubleshooting',
         icon: 'gear',

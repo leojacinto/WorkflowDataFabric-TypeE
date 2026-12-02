@@ -34,7 +34,7 @@ This lab will walk you through the configuration and usage of External Content C
 
 **Testing and Validation**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-external-content-connector.md#usage-of-external-content-connector">4</a></td><td>Student</td><td><strong>Usage of External Content Connector:</strong> Test Now Assist queries in Employee Center. Verify document search returns relevant SharePoint content.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-external-content-connector.md#usage-of-external-content-connector">4</a></td><td>Student</td><td><strong>Usage of External Content Connector:</strong> Choose Employee Center or Employee Slate (Otto), ask the same question and verify that the answer and the results come from the SharePoint documents.</td></tr></tbody></table>
 
 <table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-external-content-connector.md#conclusion">5</a></td><td>Facilitator</td><td><strong>Conclusion:</strong> Walk through how External Content Connectors enable ServiceNow to leverage unstructured document data for AI-powered workflows.</td></tr></tbody></table>
 
@@ -119,7 +119,7 @@ Create SharePoint connection with authentication credentials. Configure and exec
 1.  For this step, change the scope to Global by navigating to the <mark style="color:green;">**a.)**</mark> **globe icon** and clicking <mark style="color:green;">**b.)**</mark> **Global** application scope.
 
     <figure><img src="../.gitbook/assets/sc_ldi_scope_global.png" alt="" width="321"><figcaption></figcaption></figure>
-2.  Elevate your role. Click on <mark style="color:green;">**a.)**</mark> your user System Administrator > then <mark style="color:green;">**b.)**</mark> click on **Elevate role**.
+2.  Elevate your role. Stay in the same browser session until you finish the connector wizard, because the elevation ends when you log out or close the session. Click on <mark style="color:green;">**a.)**</mark> your user System Administrator > then <mark style="color:green;">**b.)**</mark> click on **Elevate role**.
 
     <figure><img src="../.gitbook/assets/sc_xcc_elevate_role_menu.png" alt=""><figcaption></figcaption></figure>
 3.  Select <mark style="color:green;">**a.)**</mark> **ais\_high\_security\_admin** then <mark style="color:green;">**b.)**</mark> click on **Update**.
@@ -176,6 +176,10 @@ Create SharePoint connection with authentication credentials. Configure and exec
 14. It will take \~1 minute for the **User Mapping** and **Document** crawls to complete.
 
     <figure><img src="../.gitbook/assets/sc_xcc_crawls_complete.png" alt="" width="534"><figcaption></figcaption></figure>
+
+    Open the **Crawl history** tab of your connector to confirm the result: both crawls show **Finished**, the **Document (Full)** crawl shows **37** documents discovered and indexed, and **Errors** is **0**.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_crawl_history.png" alt=""><figcaption></figcaption></figure>
 15. Remove your role elevation, it is no longer needed at this point. Click on <mark style="color:green;">**a.)**</mark> your user **System Administrator** > then <mark style="color:green;">**b.)**</mark> click on **Elevate role**.
 
 <figure><img src="../.gitbook/assets/sc_xcc_elevate_role_menu.png" alt=""><figcaption></figcaption></figure>
@@ -183,29 +187,59 @@ Create SharePoint connection with authentication credentials. Configure and exec
 16. Deselect <mark style="color:green;">**a.)**</mark> **ais\_high\_security\_admin** then <mark style="color:green;">**b.)**</mark> click on **Update**.
 
     <figure><img src="../.gitbook/assets/sc_xcc_deselect_ais_role.png" alt=""><figcaption></figcaption></figure>
-17. Navigate to All > <mark style="color:green;">**a.)**</mark> type **Employee Center** > <mark style="color:green;">**b.)**</mark> click on **Employee Center**.
-
-    <figure><img src="../.gitbook/assets/sc_xcc_employee_center_nav.png" alt=""><figcaption></figcaption></figure>
-
 #### Usage of External Content Connector
+
+Check that the indexed SharePoint documents answer a finance question. Choose where you ask the question: Employee Center or Employee Slate (Otto). The two paths are mutually exclusive; the question and the expected result are the same.
+
+##### Hands-on (Employee Center): Usage of External Content Connector
 
 Test Now Assist queries in Employee Center to verify that indexed SharePoint documents are searchable and provide relevant context for finance-related inquiries.
 
-1. This will lead to the **Employee Center** home page. Note the **Ask AI for help or search**. This is where you will type the query.
+1. Navigate to All > <mark style="color:green;">**a.)**</mark> type **Employee Center** > <mark style="color:green;">**b.)**</mark> click on **Employee Center**.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_employee_center_nav.png" alt=""><figcaption></figcaption></figure>
+
+2. This will lead to the **Employee Center** home page. Note the **Ask AI for help or search**. This is where you will type the query.
 
 <figure><img src="../.gitbook/assets/sc_xcc_employee_center_home.png" alt=""><figcaption></figcaption></figure>
 
-2. In that dialog, type: **Marketing team cost centre in France seems to have gone over-budget. Can you look for any documents that can assist in checking if there are management directives which might have triggered this?** Then hit **Return/Enter ↵**.
+3. In that dialog, type: **Marketing team cost centre in France seems to have gone over-budget. Can you look for any documents that can assist in checking if there are management directives which might have triggered this?** Then hit **Return/Enter ↵**.
 
 <figure><img src="../.gitbook/assets/sc_xcc_now_assist_query.png" alt=""><figcaption></figcaption></figure>
 
-3. You will get a <mark style="color:green;">**a.)**</mark> detailed response based on the SharePoint documents that were crawled earlier, which is also aligned with the over-budget entries. Click on the <mark style="color:green;">**b.)**</mark> number **1** then <mark style="color:green;">**c.)**</mark> take note of the PDF file **Strategic Memo - European Product Launch.pdf**. No need to click this file as this will require SharePoint login which is not provided for this activity. <mark style="color:$warning;">**Note:**</mark> as Now Assist, like any LLM-based service is probabilistic, you might get a different response or format to what you see in the screenshot below but the key ideas remain the same.
+The search results page opens with an **Answer generated by AI** above the results. The SharePoint file **Strategic Memo - European Product Launch.pdf** is listed first, and the answer states that the France marketing cost centre (**MKTG-FR-PR**) was authorized to exceed its baseline budget.
+
+<figure><img src="../.gitbook/assets/sc_xcc_search_results.png" alt=""><figcaption></figcaption></figure>
+
+4. You will get a <mark style="color:green;">**a.)**</mark> detailed response based on the SharePoint documents that were crawled earlier, which is also aligned with the over-budget entries. Click on the <mark style="color:green;">**b.)**</mark> number **1** then <mark style="color:green;">**c.)**</mark> take note of the PDF file **Strategic Memo - European Product Launch.pdf**. No need to click this file as this will require SharePoint login which is not provided for this activity. <mark style="color:$warning;">**Note:**</mark> as Now Assist, like any LLM-based service is probabilistic, you might get a different response or format to what you see in the screenshot below but the key ideas remain the same.
 
 <figure><img src="../.gitbook/assets/sc_xcc_response_detail.png" alt=""><figcaption></figcaption></figure>
 
-4. For reference, a screenshot of the PDF that was used as source on why cost center **MKTG-FR-PR** went over-budget is shown below.
+5. For reference, a screenshot of the PDF that was used as source on why cost center **MKTG-FR-PR** went over-budget is shown below.
 
 <figure><img src="../.gitbook/assets/sc_xcc_overbudget.png" alt=""><figcaption></figcaption></figure>
+
+##### Hands-on (Employee Slate (Otto)): Usage of External Content Connector
+
+Add your SharePoint connector as a search source of the Employee Slate assistant, then ask Otto the same question.
+
+1. Navigate to All > <mark style="color:green;">**a.)**</mark> type **Conversational Interfaces** > <mark style="color:green;">**b.)**</mark> click **Assistant Designer**. In the list scroll down to **Employee Slate Assistant (default)** and click **Edit**.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_otto_assistant_designer_list.png" alt=""><figcaption></figcaption></figure>
+
+2. Open <mark style="color:green;">**a.)**</mark> **Information sources** > <mark style="color:green;">**b.)**</mark> **Search sources**, click <mark style="color:green;">**c.)**</mark> **Add search sources**, type **SharePoint** in the box and <mark style="color:green;">**d.)**</mark> select your connector **SharePoint Online \<YOUR INITIALS>**.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_otto_add_search_source.png" alt=""><figcaption></figcaption></figure>
+
+3. Check that your connector is listed in the table with **Include in AI responses** set to **True**, then click **Save**.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_otto_search_source_table.png" alt=""><figcaption></figcaption></figure>
+
+4. Open Otto at **https://\<your instance>.service-now.com/aiux/employeeslate/home**. In the box type: **Marketing team cost centre in France seems to have gone over-budget. Can you look for any documents that can assist in checking if there are management directives which might have triggered this?** Then hit **Return/Enter ↵**.
+
+5. Otto answers under **Relevant documents found** with the SharePoint file **Strategic Memo - European Product Launch** and states that the France marketing cost centre (**MKTG-FR-PR**) was authorized to exceed its baseline budget. <mark style="color:$warning;">**Note:**</mark> Otto, like any LLM-based service, is probabilistic, so the wording and the documents it lists can differ from the screenshot, but the answer must come from your SharePoint documents.
+
+    <figure><img src="../.gitbook/assets/sc_xcc_otto_search_result.png" alt=""><figcaption></figcaption></figure>
 
 ### Conclusion
 

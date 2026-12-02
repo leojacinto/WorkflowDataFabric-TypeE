@@ -35,6 +35,7 @@ fs.writeFileSync(mdFile, md)
 
 // --- clab variant: every md under lab-guide/clab becomes an override for the same route
 const CLAB = {
+    '/diagrams': 'lab-guide/clab/diagrams.md',
     '/exercises/fundamentals': 'lab-guide/clab/main-exercises/lab-exercise-fundamentals.md',
     '/exercises/integration-hub': 'lab-guide/clab/main-exercises/lab-exercise-integration-hub.md',
     '/exercises/zero-copy-connectors': 'lab-guide/clab/main-exercises/lab-exercise-zero-copy-connectors.md',

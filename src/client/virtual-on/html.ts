@@ -25,6 +25,7 @@ export const VIRTUAL_ON_HTML = `<!doctype html>
     <canvas id="scene" data-layout="square" aria-label="Animated line-art study of seven numbered Virtuaroids"></canvas>
     <div class="vignette" aria-hidden="true"></div>
     <button id="theme-toggle" aria-pressed="true">DARK</button>
+    <button id="pause-toggle" aria-pressed="false">PAUSE</button>
     <section class="intro">
       <h1 id="scene-heading"></h1>
       <p id="scene-caption"></p>
@@ -62,6 +63,18 @@ export const VIRTUAL_ON_HTML = `<!doctype html>
       event.currentTarget.textContent = light ? 'DARK' : 'LIGHT';
       event.currentTarget.setAttribute('aria-pressed', String(light));
     });
+    (() => {
+      const pause = document.getElementById('pause-toggle');
+      const play = document.getElementById('play');
+      const sync = () => {
+        const paused = play.getAttribute('aria-label') === 'Play animation';
+        pause.textContent = paused ? 'PLAY' : 'PAUSE';
+        pause.setAttribute('aria-pressed', String(paused));
+      };
+      pause.addEventListener('click', () => { play.click(); sync(); });
+      new MutationObserver(sync).observe(play, { attributes: true, attributeFilter: ['aria-label'] });
+      sync();
+    })();
   </script>
 </body>
 </html>

@@ -1679,7 +1679,7 @@
         card = () => alertCard([['WARNING', 1]], 0.16, blink, 1, false);
       } else if (u < finaleCuts.eyes) camera = closeUp(sensor, [0.6, 0.2, 3.4]);
       else if (u < finaleCuts.approach) camera = view([0, 29.8, -8.5], [0, 29.6, -19.9]);
-      else if (u < finaleCuts.silhouette) card = () => alertCard([['ENEMY', 1], ['IS', 1], ['APPROACHING', 1]], 0.1);
+      else if (u < finaleCuts.silhouette) card = () => alertCard([['USE CASE', 1], ['APPROACHING', 1]], 0.1);
       else if (u < finaleCuts.unknown) { camera = view([0, 4, 34], [0, 18, -24]); }
       else if (u < finaleCuts.closer) card = () => alertCard([['UNKNOWN', 1], ['SIGNATURE NOT RECOGNIZED', 0]], 0.12);
       // The readable card itself zooms in, growing from its own size with an

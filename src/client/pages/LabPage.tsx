@@ -1,11 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import ApproachSwitch from '../components/ApproachSwitch'
+import UsagePathSwitch from '../components/UsagePathSwitch'
 import Markdown from '../components/Markdown'
 import { LAB_MARKDOWN } from '../content/lab-markdown'
 import { LAB_MARKDOWN_CLAB } from '../content/lab-markdown-clab'
 import { loadImagesFor } from '../content/public-images'
 import { IS_CLAB } from '../lib/variant'
+import { KeyTakeaways } from '../components/KeyTakeaways'
 import { Approach, findApproachSections, readApproach, saveApproach } from '../lib/approach'
+import { UsagePath, findUsagePathSections, readUsagePath, saveUsagePath } from '../lib/usagePath'
 import { Block, LabDoc, readMarkdown } from '../lib/markdown'
 import { TocItem } from '../toc'
 
@@ -36,13 +39,24 @@ export default function LabPage({
         saveApproach(a)
     }
 
+    const [usagePath, setUsagePath] = useState<UsagePath>(readUsagePath)
+    const chooseUsagePath = (a: UsagePath) => {
+        setUsagePath(a)
+        saveUsagePath(a)
+    }
+
     const parts = useMemo(
         () => (state.phase === 'ready' ? splitByApproach(state.doc.blocks, approach) : []),
         [state, approach]
     )
+    const pathParts = useMemo(
+        () => (state.phase === 'ready' ? splitByUsagePath(state.doc.blocks, usagePath) : []),
+        [state, usagePath]
+    )
+    const usesUsagePath = pathParts.some(p => p.kind === 'switch')
 
     useEffect(() => {
-        const text = IS_CLAB ? (LAB_MARKDOWN_CLAB[route] ?? LAB_MARKDOWN[route]) : LAB_MARKDOWN[route]
+        const text = IS_CLAB ? (route === '/demo-hub/considerations' ? undefined : (LAB_MARKDOWN_CLAB[route] ?? LAB_MARKDOWN[route])) : LAB_MARKDOWN[route]
 
         if (text === undefined) {
             setState({ phase: 'error', message: 'No source mapped for this page.', url: route })
@@ -59,6 +73,17 @@ export default function LabPage({
             cancelled = true
         }
     }, [route])
+
+    if (route === '/conclusion/key-takeaways') {
+        return (
+            <div className="lab-page">
+                <header className="lab-titleblock">
+                    <h2 className="lab-h2">Key Takeaways</h2>
+                </header>
+                <KeyTakeaways />
+            </div>
+        )
+    }
 
     return (
         <div className="lab-page">
@@ -106,9 +131,42 @@ export default function LabPage({
             )}
 
             {state.phase === 'ready' &&
+                usesUsagePath &&
+                pathParts.map((p, i) => {
+                    if (p.kind === 'switch') {
+                        return <UsagePathSwitch key={i} value={usagePath} onChange={chooseUsagePath} />
+                    }
+                    if (p.kind === 'hidden') {
+                        const other = p.role === 'ec' ? 'Employee Center' : 'Employee Slate (Otto)'
+                        const mine = p.role === 'ec' ? 'Employee Slate (Otto)' : 'Employee Center'
+                        return (
+                            <p key={i} className="lab-approach-hidden">
+                                The {other} steps for &ldquo;{p.title}&rdquo; are hidden because you chose {mine}.{' '}
+                                <button
+                                    type="button"
+                                    className="lab-link lab-approach-switch-link"
+                                    onClick={() => chooseUsagePath(p.role)}
+                                >
+                                    Show the {other} steps
+                                </button>
+                            </p>
+                        )
+                    }
+                    return <Markdown key={i} blocks={p.blocks} navigate={navigate} />
+                })}
+
+            {state.phase === 'ready' &&
+                !usesUsagePath &&
                 parts.map((p, i) => {
                     if (p.kind === 'switch') {
-                        return <ApproachSwitch key={i} value={approach} onChange={choose} />
+                        return (
+                            <ApproachSwitch
+                                key={i}
+                                value={approach}
+                                onChange={choose}
+                                title={route === '/exercises/zero-copy-connectors' ? 'Choose your approach for the next steps' : undefined}
+                            />
+                        )
                     }
                     if (p.kind === 'hidden') {
                         const other = p.role === 'ba' ? 'Build Agent' : 'Manual'
@@ -159,6 +217,44 @@ function splitByApproach(blocks: Block[], approach: Approach): Part[] {
         }
         const sec = sections.find(s => s.start === i)
         if (sec && sec.role !== approach) {
+            flush()
+            parts.push({ kind: 'hidden', role: sec.role, title: sec.title })
+            i = sec.end
+            continue
+        }
+        run.push(blocks[i])
+        i++
+    }
+    flush()
+    return parts
+}
+
+type PathPart =
+    | { kind: 'blocks'; blocks: Block[] }
+    | { kind: 'switch' }
+    | { kind: 'hidden'; role: UsagePath; title: string }
+
+/** Same cut as splitByApproach, for the Employee Center / Employee Slate (Otto) paths of the XCC page. */
+function splitByUsagePath(blocks: Block[], path: UsagePath): PathPart[] {
+    const sections = findUsagePathSections(blocks)
+    if (!sections.length) return [{ kind: 'blocks', blocks }]
+
+    const first = Math.min(...sections.map(s => s.start))
+    const parts: PathPart[] = []
+    let run: Block[] = []
+    const flush = () => {
+        if (run.length) parts.push({ kind: 'blocks', blocks: run })
+        run = []
+    }
+
+    let i = 0
+    while (i < blocks.length) {
+        if (i === first) {
+            flush()
+            parts.push({ kind: 'switch' })
+        }
+        const sec = sections.find(s => s.start === i)
+        if (sec && sec.role !== path) {
             flush()
             parts.push({ kind: 'hidden', role: sec.role, title: sec.title })
             i = sec.end
