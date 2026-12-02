@@ -206,6 +206,14 @@ You can let Build Agent set the three properties for you, without switching scop
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ldi_ba_props.png" alt="" width="420"><figcaption></figcaption></figure>
 
+#### Hands-on: Activate the Document Intelligence flows
+
+The two Document Intelligence flows come with the Forecast Variance app but are not active yet. Activate them before the runtime exercise.
+
+1.  Navigate to **All** > type **Workflow Studio** and open it.
+2.  Click **Flows** and search for **DocIntel**. Two flows are listed: **DocIntel Task Processing Flow - Expense Transaction Event - Process** and **DocIntel Extract Values Flow - Expense Transaction Event - Extract**.
+3.  Open each flow, click **Activate** and confirm. The **Active** column shows **true** for both when you are done.
+
 #### Hands-on: Document Intelligence Runtime
 
 Create a variance task record. Upload the Invoice\_IT\_Laptop\_CC\_IT\_002.pdf document. Set state to Work in Progress and submit.

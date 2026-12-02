@@ -2,49 +2,44 @@
 icon: atom
 ---
 
-# Install Lab Dependencies
+# Lab Dependencies
 
 [Take me back to main page](../)
 
-This contains critical steps to prepare your Demo Hub Instance.
+### Before you start: install the lab update set
 
-### Minimum versions
+The lab objects come as one update set. Install it in your demo or sub-prod instance before your exercise, or the exercises will fail.
 
-The lab was tested on instances with these app versions or newer. Check yours in **All** > type **sys_store_app.list** and search the app name (the **Version** column). On an older Build Agent the Integration Hub prompts stop with an error about the build, so check Build Agent and Studio first.
+**Download [forecast-variance-clab-update-set-1.0.0.xml](https://github.com/leojacinto/WorkflowDataFabric-TypeE/releases/download/clab-update-set-1.0.0/forecast-variance-clab-update-set-1.0.0.xml)** (about 84 MB, hosted on GitHub).
 
-| App | Minimum version |
+1. Download the file from the link above.
+2. Go to **All** > **System Update Sets** > **Retrieved Update Sets**.
+3. Choose **Import Update Set from XML** and upload the file.
+4. Open the retrieved set and click **Preview Update Set**. If the preview lists problems, accept them (open each problem list and choose **Accept remote update**).
+5. Click **Commit Update Set**.
+
+### App versions
+
+The lab was tested on a lab.service-now.com instance with these app versions. Check yours in **All** > type **sys_store_app.list** and search the app name (the **Version** column).
+
+| App | Version |
 |---|---|
-| Build Agent | 2.6.4 |
-| ServiceNow Studio (sn_glider) | 5.0.2 |
-| AI Agents | 9.0.14 |
-| Generative AI Controller | 15.0.3 |
-| Generative AI platform | 13.0.1 |
-| Skill Builder | 10.0.6 |
-| Now Assist Admin | 10.3.5 |
-| Model Context Protocol Client | 2.4.4 |
-| Model Context Protocol Server | 1.8.0 |
-| Universal MCP Client | 1.0.2 |
-| Zero Copy Connector Hub | 3.2.2 |
-| Zero Copy Connector for ERP | 10.6.0 |
-| Document Intelligence | 8.0.9 |
-| ServiceNow AI Lens | 8.1.1 |
-| Flow Designer | 30.0.7 |
-
-
-1.  Ensure you are at least in Zurich Patch 6. Go to **All** > type **stats.do** and hit Return/Enter ↵. Ensure that it is empty.
-
-    <figure><img src="../.gitbook/assets/sc_fund_stats.png" alt=""><figcaption></figcaption></figure>
-2.  You should get a build tag with Zurich and the needed patch name.
-
-    <figure><img src="../.gitbook/assets/sc_demohub_stats_build_tag.png" alt=""><figcaption></figcaption></figure>
-3. If you have not done so yet, log in to [Demo Hub](https://demohub.service-now.com/) then go to the [APAC End-to-End AI Workshop ](https://demohub.service-now.com/edsp?id=sc_cat_item\&sys_id=8bb12066fb2f761042e1f57675efdc85\&sysparm_category=f2d15f6893429250e0d5b3aa6aba105a)catalog item to install the lab dependencies in your instance.
-4.  Provide your <mark style="color:green;">**a.)**</mark> Zurich Patch 6 or newer **Instance** name, <mark style="color:green;">**b.)**</mark>**&#x20;Admin User ID**, and <mark style="color:green;">**c.)**</mark> **Password**, then <mark style="color:green;">**d.)**</mark> click **Submit**.
-
-    <figure><img src="../.gitbook/assets/sc_fund_cat_item.png" alt="" width="516"><figcaption></figcaption></figure>
-5. Wait for 10 to 15 minutes.
-6. Once completed, you will get an email indicating that the import of update sets is successful.
-
-<figure><img src="../.gitbook/assets/sc_fund_cat_complete.png" alt=""><figcaption></figcaption></figure>
+| Build Agent (sn_build_agent) | 2.7.2 |
+| ServiceNow IDE (sn_glider) | 5.1.1 |
+| ServiceNow Otto AI Agents (sn_aia) | 9.1.6 |
+| Generative AI Controller (sn_generative_ai) | 15.1.2 |
+| Platform AI Agents and Skills (sn_uxc_gen_ai) | 14.1.5 |
+| AI Skill Kit (sn_skill_builder) | 10.1.2 |
+| AI Admin Hub (sn_nowassist_admin) | 10.4.5 |
+| Model Context Protocol Client (sn_mcp_client) | 2.4.5 |
+| Model Context Protocol Server (sn_mcp_server) | 1.9.1 |
+| Universal MCP Client (sn_wdf_mcp_client) | 1.1.3 |
+| Zero Copy Connector Hub (sn_data_fabric) | 4.0.4 |
+| Zero Copy Connector for ERP (sn_erp_integration) | 10.7.1 |
+| Document Intelligence (sn_docintel) | 8.0.9 |
+| ServiceNow AI Lens (sn_ai_lens) | 8.2.0 |
+| Flow Designer - Designer (sn_flow_designer) | 29.5.2 |
+| Flow Designer GenAI (sn_fd_genai) | 30.1.4 |
 
 ## Next step
 

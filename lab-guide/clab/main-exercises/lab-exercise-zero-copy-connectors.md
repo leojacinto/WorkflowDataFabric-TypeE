@@ -280,6 +280,8 @@ Navigate to Zero Copy Connectors. Review the established PostgreSQL connection.
 
 Create a data fabric table from lab\_cc\_summary. Set Cost Center as a Reference field to the ERP extraction table. Set GL Account as primary key.
 
+If the **Data assets** tab shows an error the first time you open it, click **Refresh assets** and wait until the list loads.
+
 1.  Go to <mark style="color:green;">**a.)**</mark> **Data assets** > <mark style="color:green;">**b.)**</mark> **public**, and beside **lab\_cc\_summary** <mark style="color:green;">**c.)**</mark> click **Create data fabric table**. This screen lists the tables in the database; this lab uses only **lab\_cc\_summary**.
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_data_assets.png" alt=""><figcaption></figcaption></figure>
@@ -293,6 +295,8 @@ Create a data fabric table from lab\_cc\_summary. Set Cost Center as a Reference
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_cost_center_reference.png" alt=""><figcaption></figcaption></figure>
 5.  Set <mark style="color:green;">**a.)**</mark> **Table** to **SAP Cost Center** (**sn\_erp\_integration\_cost\_center**, which you set up in the ZCC for ERP exercise) and <mark style="color:green;">**b.)**</mark> **Reference key** to **Cost Center**, then click <mark style="color:green;">**c.)**</mark> **Set Reference**.
+
+    If the **Reference key** list stays empty, your instance has no SAP Cost Center table yet: click **Cancel**, leave **cost\_center** as **String**, and continue with the next step. The rest of the exercise works the same.
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_set_reference.png" alt="" width="444"><figcaption></figcaption></figure>
 6.  Turn on <mark style="color:green;">**a.)**</mark> **Primary** for **gl\_account**, then click <mark style="color:green;">**b.)**</mark> **Finish**.

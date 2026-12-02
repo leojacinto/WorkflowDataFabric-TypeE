@@ -30,10 +30,6 @@ The tables and their data are already in the app. You build the logic on top of 
 
 <table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#preparation-platform-configuration">2</a></td><td>Student</td><td><strong>Platform Configuration:</strong> Set the AI model provider, the scope and the <code>sn_aia.admin</code> role.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#preparation-initial-checks">3</a></td><td>Student</td><td><strong>Initial Check:</strong> Verify the Now Assist panel is accessible.</td></tr></tbody></table>
 
-**Build with Build Agent**
-
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#hands-on-expense-event-integration">4</a></td><td>Student</td><td><strong>Expense Event Integration:</strong> Build Agent creates the "Get Expense Event" alias, action and subflow, and tests them.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#hands-on-budget-check-subflows">5</a></td><td>Student</td><td><strong>Budget Check Subflows:</strong> Build Agent creates the "Extract Cost Center" and "Budget Variance Analysis" subflows, and tests them.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#hands-on-forecast-variance-ai-agent">6</a></td><td>Student</td><td><strong>AI Agent:</strong> Build Agent creates the "Forecast Variance" agent with your initials after the name, its four tools and its trigger.</td></tr></tbody></table>
-
 **AI Agent and Finance Operations Workspace**
 
 <table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#hands-on-flow-execution">7</a></td><td>Student</td><td><strong>Run the Flow:</strong> Empty the Expense Transaction Event table, then run the "Get Expense Event" subflow.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#walkthrough-agent-runtime">8</a></td><td>Student</td><td><strong>Watch the AI Agent React:</strong> Open Now Assist. Explore the steps the agent ran, the cost center and vendor history, the budget analysis and the Finance Case link.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#completion-verify-finance-case">9</a></td><td>Student</td><td><strong>Verify the Finance Case:</strong> Find the case created by the agent in Finance Operations Workspace.</td></tr></tbody></table>
@@ -190,115 +186,9 @@ Verify the Now Assist panel is accessible.
    - **All** > **Assistant Designer** > **ServiceNow Otto panel - Platform (default)** > **Activate** (the Testing banner links to it).
 3. To test the agent directly, go to AI Agent Studio > **Testing** > **Manual Test** > **AI agent or workflow**, pick **Forecast Variance Integration Hub Trigger** and send **Help me process EXP-2025-IT-002-1007-01**. The decision log lists **Access verification** and then each tool, all showing **Completed** once the **Invoked from AI** ACLs from the platform preparation exist.
 
-### Build with Build Agent
+### Build the Integration Hub objects
 
-> **Using Build Agent:** go to ServiceNow Studio, open the **Forecast Variance** app, click **Build Agent** (diamond icon) > **New conversation**, then paste the prompt. Build Agent shows each script before running it; click **Approve**. If it asks you a question, answer it in the chat. If you see a 401 error, reload the page and send the prompt again. Start a new conversation for each prompt.
-
-<figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_ba_new_conversation.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Expense Event Integration
-
-Build Agent creates the connection to the expense API, the **Action** that reads it, and the **Subflow** that runs the action.
-
-1.  Paste this prompt and send it.
-
-    ```
-    In the Forecast Variance app:
-    1. Create a connection and credential alias named "Get Expense Event", with an HTTP
-    connection to https://wdflab.servicenow.workers.dev.
-    2. Create a Flow Designer action named "Get Expense Event" that sends GET
-    /api/expense-events through that alias. For each returned event whose Event ID isn't
-    already in the Expense Transaction Event table, the action itself creates an Expense
-    Transaction Event record, copying each field with the same name and setting Owner to the
-    user running it. amount_usd arrives as text with commas, so remove them.
-    3. Create a subflow named "Get Expense Event" that only runs that action, as the user who
-    starts it.
-    Then build and install the app, and test it by running the subflow once.
-    ```
-2.  Click **Approve** each time Build Agent asks. When it finishes, you should see the **Get Expense Event** alias, action and subflow installed, and the test adding the event **EXP-2025-IT-002-1007-01** to the Expense Transaction Event table. The first run of the action grants itself about ten cross-scope privileges (for example for REST messages, connection aliases and Finance Case); this is expected for a scoped app and needs no action from you.
-
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ihub_ba_result_1.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Budget Check Subflows
-
-Build Agent creates the two subflows the agent uses as tools, plus the **Compute Budget Totals** action that does the budget math. **Budget Variance Analysis** is the deterministic part: it adds the new expense to the cost center's 2025 actual spend and creates a Finance Case when the total is over budget.
-
-1.  In a new conversation, paste this prompt and send it.
-
-    ```
-    In the Forecast Variance app:
-    1. Create a subflow named "Extract Cost Center" with input Event ID (string). It looks up
-    the Expense Transaction Event record with that Event ID and outputs its Cost Center and
-    Vendor.
-    2. Create a Flow Designer action named "Compute Budget Totals" with inputs Cost Center
-    and Event ID (strings). Its script step looks up the Expense Transaction Event with that
-    Event ID, totals Monthly Budget and Actual Spend for that cost center in Cost Center
-    Budget History for fiscal year 2025 (add the records up one by one, because
-    GlideAggregate SUM is wrong on these currency fields), and adds the event's amount_usd
-    to the actual. It outputs Over Budget, the new actual, the short description "<cost
-    center> is exceeding budget" and the cost center's Owner, declared as a String output
-    that holds the owner's sys_id (not a reference field). Keep this code in the action,
-    because a subflow's own scripts can't read the subflow's inputs.
-    3. Create a subflow named "Budget Variance Analysis" with inputs Cost Center and Event ID
-    (strings). It runs Compute Budget Totals. If Over Budget is true, it creates a Finance
-    Case (sn_spend_sdc_service_request) with that short description, assigned to the Owner,
-    and outputs "<case number> - <short description>". Otherwise it outputs "Cost center is
-    compliant with budget." Also output the new actual as Sum.
-    Then build and install the app. To test, run Extract Cost Center with event ID
-    EXP-2025-IT-002-1007-01, then run Budget Variance Analysis with cost center PROD-DE-2
-    and that event ID, so no Finance Case is created.
-    ```
-2.  Click **Approve** each time Build Agent asks. You should see **Extract Cost Center** return **CC_IT_001** and **Amazon Web Services**, and **Budget Variance Analysis** return **Cost center is compliant with budget.** with a Sum of **109200.75** for PROD-DE-2.
-
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ihub_ba_result_2.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Forecast Variance AI Agent
-
-Build Agent creates the **AI agent**, its tools and the trigger that starts it when a new expense event arrives.
-
-1.  In a new conversation, paste this prompt, replace **\<your initials>** with your initials (for example **LF**) and send it.
-
-    ```
-    In the Forecast Variance app, create an AI agent named "Forecast Variance <your initials>"
-    that reviews new expense events and opens a Finance Case when a cost center goes over
-    budget. Its tools run without asking:
-    - the "Extract Cost Center" subflow
-    - the "Budget Variance Analysis" subflow
-    - "Search for Cost Center History": looks up up to 12 Cost Center Budget History
-    records by cost center, ordered by fiscal month, and returns fiscal month, monthly
-    budget, actual spend and status
-    - "Search for Expense Transactions History": looks up records in the global table
-    x_snc_forecast_v_0_expense_transactions by cost center and vendor and returns expense
-    date, amount and description
-    Instructions:
-    1. Run Extract Cost Center with the event ID.
-    2. Run Search for Cost Center History with that cost center and say whether the months are
-    mostly On Target, Over Budget or Under Budget.
-    3. Run Search for Expense Transactions History with the cost center and vendor and say
-    whether this vendor has transacted before.
-    4. Run Budget Variance Analysis with the cost center and event ID and report its result,
-    including the Finance Case number if one was created.
-    Only users with the admin role can run it, and it uses the admin role for data access. Add
-    a trigger: when an Expense Transaction Event is created and Vendor is not empty, run as
-    the user admin (System Administrator), objective "Review expense event ${event_id}",
-    channel "Now Assist Panel" (the sys_cs_channel record of that name), trigger on.
-    Build and install the app without creating test records. An install doesn't build the
-    trigger's flow, so then re-save the trigger configuration with a GlideRecord update in
-    global scope (setForceUpdate(true), no field changes) and show the trigger_flow it gets.
-    ```
-2.  Click **Approve** each time Build Agent asks. You should see the agent with its four tools installed, and a **trigger_flow** named like **Expense Transaction Event - AI Agent: Forecast Variance \<your initials>**. Without that flow the trigger never fires.
-
-#### Walkthrough: What Build Agent Built
-
-Optional. Open the records Build Agent created to see how they fit together.
-
-1. **AI Agent Studio** > **Agentic Solutions** > **AI agents** > **Forecast Variance \<your initials>** ([open the list](/sn_aia_agent_list.do?sysparm_query=nameLIKEForecast%20Variance)), then click the **Edit** pencil on the agent. **Definitions** holds the four instructions, **Tools** lists the two subflows and two record lookups, and **Access rules** shows the admin role. **Triggers** shows the trigger on the Expense Transaction Event table.
-2. **Flow Designer** > **Subflows** > **Budget Variance Analysis** ([open the list](/sys_hub_flow_list.do?sysparm_query=name=Budget%20Variance%20Analysis)). The subflow calls the **Compute Budget Totals** action, then creates the Finance Case only when the cost center is over budget.
-3. **Flow Designer** > **Actions** > **Get Expense Event** ([open the list](/sys_hub_action_type_definition_list.do?sysparm_query=name=Get%20Expense%20Event)). The script step reads the connection from the **Get Expense Event** alias, calls the API and writes the records.
-
-### Without Build Agent (manual route)
-
-Use this route when Build Agent is not available. It uses the **Get Expense Event** alias, action and subflows and the **Forecast Variance Integration Hub Trigger** agent that come with the Forecast Variance app, so no prompts are needed. Do these sections, then continue with **Walkthrough: Agent Runtime**.
+It uses the **Get Expense Event** alias, action and subflows and the **Forecast Variance Integration Hub Trigger** agent that come with the Forecast Variance app. Do these sections in order, then continue with **Walkthrough: Agent Runtime**.
 
 #### Manual: Connection Setup
 
@@ -370,9 +260,11 @@ Delete any existing trigger. Create new trigger: Table = Expense Transaction Eve
 
 <mark style="color:green;">**b.)**</mark> **Name**: **Create New Expense Transaction Event \<YOUR INITIALS>**
 
-<mark style="color:green;">**c.)**</mark> **Trigger**: toggle **ON**
+<mark style="color:green;">**c.)**</mark> **Trigger objective**: replace the default text with **Review expense event ${event_id}**. The agent reads this text to know which event to process.
 
-<mark style="color:green;">**d.)**</mark> Scroll down
+<mark style="color:green;">**d.)**</mark> **Trigger**: toggle **ON**
+
+<mark style="color:green;">**e.)**</mark> Scroll down
 
 <figure><img src="../.gitbook/assets/sc_ihub_trigger_details_1.png" alt=""><figcaption></figcaption></figure>
 
