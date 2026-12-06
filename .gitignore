@@ -62,3 +62,7 @@ src/client/virtual-on/scene-source.ts
 # local credential files, never commit
 curlauth.cfg
 **/curlauth.cfg
+
+# test run folders
+clabs_run/
+demo_run/
