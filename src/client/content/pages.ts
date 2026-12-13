@@ -23,8 +23,7 @@ export const PAGE_FILES: Record<string, string> = {
     '/exercises/mcp-server-client': `${TYPEE_RAW_BASE}/lab-guide/extended-exercises/lab-exercise-model-context-protocol-server-client.md`,
     '/conclusion/key-takeaways': 'conclusion/key-takeaways.md',
     '/conclusion/final-activity': 'conclusion/final-activity.md',
-    '/exercises/kafka-stream-connect':
-        'hungry-for-more/lab-exercise-kafka_stream_connect.md',
+    '/exercises/kafka-stream-connect': `${TYPEE_RAW_BASE}/lab-guide/hungry-for-more/lab-exercise-direct-kafka.md`,
     '/troubleshooting': 'troubleshooting.md',
     '/demo-hub/considerations': 'demo-hub-for-scs/demo-hub-considerations.md',
     '/demo-hub/for-facilitators': 'demo-hub-for-scs/for-lab-facilitators.md',

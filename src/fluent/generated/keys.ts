@@ -53,6 +53,10 @@ declare global {
                         table: 'sys_hub_flow_snapshot'
                         id: '5d8f05183b9a72900ad1a021a3e45a99'
                     }
+                    '61301ebaecc7b3d50e03cecf38afbcee': {
+                        table: 'sys_public'
+                        id: '61301ebaecc7b3d50e03cecf38afbcee'
+                    }
                     '6a1f4bdf4da043b39900971b2129c34a': {
                         table: 'sn_aia_agent'
                         id: '6a1f4bdf4da043b39900971b2129c34a'
@@ -2864,9 +2868,25 @@ declare global {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: 'cb60a3639b444a6583fbdd0a54e74567'
                     }
+                    'lab-asset-sc-ihub-action-outputs-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '739fec6118cd4a23822cdb3fa84839f2'
+                    }
+                    'lab-asset-sc-ihub-action-steps-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: 'b8b558e7568b4f449dc587a57ffdf541'
+                    }
                     'lab-asset-sc-ihub-add-class-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '4f569b81ca524189b59acb5a25b2cac5'
+                    }
+                    'lab-asset-sc-ihub-agent-canvas-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: 'a8ac5e2910814ee1bce3e82da279adba'
+                    }
+                    'lab-asset-sc-ihub-agent-runtime-result-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '9c77bba4372b4e48a9716afe0a6827b4'
                     }
                     'lab-asset-sc-ihub-ai-admin-hub-nav-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -2883,6 +2903,10 @@ declare global {
                     'lab-asset-sc-ihub-ba-result-2-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '8465bd323ea14ffa8e7da153c8560c0b'
+                    }
+                    'lab-asset-sc-ihub-ba-result-3-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '374058acc41a44f49bea0b5b60c3a4b9'
                     }
                     'lab-asset-sc-ihub-complete-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -2999,6 +3023,26 @@ declare global {
                     'lab-asset-sc-ihub-specify-basic-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '9e4a6249a42746b3a9cc8d11c36f3226'
+                    }
+                    'lab-asset-sc-ihub-studio-delete-event-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '21f1cd4f68dd40ea923cc37b8ffddef2'
+                    }
+                    'lab-asset-sc-ihub-subflow-execution-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '47ba0f664e164118931a38005c897774'
+                    }
+                    'lab-asset-sc-ihub-subflow-get-expense-event-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '812e4815f8644f93a289766f086865e3'
+                    }
+                    'lab-asset-sc-ihub-subflow-response-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '1b39446f29554f1aa05987e18d177952'
+                    }
+                    'lab-asset-sc-ihub-subflow-test-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '333b65ea060c416698cf21047320ea10'
                     }
                     'lab-asset-sc-ihub-windows-final-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -3167,6 +3211,10 @@ declare global {
                     'lab-asset-sc-mcp-aia-agentic-solutions-nav-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '104f0309f7dd474e954aa98fc0e46da9'
+                    }
+                    'lab-asset-sc-mcp-aia-canvas-run-test-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '652fea5ba7494922b2dd35583e788090'
                     }
                     'lab-asset-sc-mcp-aia-run-test-dialog-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -3468,6 +3516,10 @@ declare global {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '004b1f18aeb44f42a0b50e3babb3d767'
                     }
+                    'lab-asset-sc-xcc-crawl-history-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: 'a9dbe0e48b15400abe9556b00a4fde75'
+                    }
                     'lab-asset-sc-xcc-crawl-proceed-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: 'a5220bf19e404301b36e481dad86bb69'
@@ -3519,6 +3571,22 @@ declare global {
                     'lab-asset-sc-xcc-now-assist-query-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: 'a604a014baf242609755aa63a6c6512a'
+                    }
+                    'lab-asset-sc-xcc-otto-add-search-source-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '7f5a241bc7d64ef9b3b393d0ac54361b'
+                    }
+                    'lab-asset-sc-xcc-otto-assistant-designer-list-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: 'd128fcaaacac4dd2b5b7803a495fcfa0'
+                    }
+                    'lab-asset-sc-xcc-otto-search-result-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '20f194d653f64a548001eee230b69215'
+                    }
+                    'lab-asset-sc-xcc-otto-search-source-table-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '0c8f95aa9f5046ee9de2e85651a427ad'
                     }
                     'lab-asset-sc-xcc-overbudget-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -3667,6 +3735,10 @@ declare global {
                     'lab-asset-sc-zcc-pg-nav-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
                         id: '7af38767897f42b49420407cdbecd88c'
+                    }
+                    'lab-asset-sc-zcc-pg-needs-config-png': {
+                        table: 'x_snc_forecast_v_0_lab_asset'
+                        id: '3bf44d77d1614146945ff04b1fcaf2c8'
                     }
                     'lab-asset-sc-zcc-pg-open-list-png': {
                         table: 'x_snc_forecast_v_0_lab_asset'
@@ -6304,6 +6376,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: '281e61fb46cb426eaad23f51406d5b98'
+                        deleted: true
                         key: {
                             name: 'x_snc_forecast_v_0/exercises__fundamentals'
                         }
@@ -6723,6 +6796,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: '36de838e180043bb82c3defc382bf9db'
+                        deleted: true
                         key: {
                             name: 'x_snc_forecast_v_0/exercises__fundamentals.js.map'
                         }
@@ -8478,6 +8552,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '74958bd62e864725a676f2fbb37a4bb8'
+                        key: {
+                            application_file: '1c00daf32f1e4d3896b8cb3111b2e096'
+                            source_artifact: '00d345c40b8845c6a8c2d0519400c064'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '7495f3d43bda365062f31831a3e45a80'
                         deleted: true
@@ -9273,6 +9355,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '8f17845cc098434eb3bbb60b578fd5d7'
+                        key: {
+                            application_file: '6fc36fdb0cd84b34ab889529b862cdba'
+                            source_artifact: '00d345c40b8845c6a8c2d0519400c064'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8f51b36a3bb67e5062f31831a3e45aab'
                         deleted: true
@@ -9946,7 +10036,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: 'abaf1d7edc5a445d8fd8e40260d92cd0'
-                        deleted: true
+                        deleted: false
                         key: {
                             application_file: 'f172cab24f2a48bfac40103f9e43dfce'
                             source_artifact: '00d345c40b8845c6a8c2d0519400c064'
@@ -11241,6 +11331,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'ccb2195b813b4942b9da491d01b890ed'
+                        key: {
+                            application_file: '5256de3e955f4501b8293b92264a1e11'
+                            source_artifact: '00d345c40b8845c6a8c2d0519400c064'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'cd54b1ea3b7a3a5062f31831a3e45a65'
                         deleted: true
@@ -12273,6 +12371,14 @@ declare global {
                             name: 'var__m_sys_hub_flow_output_e3f6c2833b95fa900ad1a021a3e45ad3'
                             element: 'sum'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'f427c31aed244206a5f2d264aa2fec91'
+                        key: {
+                            application_file: 'da27e6b324f4443087ff3f09ea95917c'
+                            source_artifact: '00d345c40b8845c6a8c2d0519400c064'
                         }
                     },
                     {

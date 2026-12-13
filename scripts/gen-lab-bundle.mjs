@@ -14,6 +14,7 @@ const mapFile = path.join(root, 'src/client/content/asset-map.ts')
 const metaDir = path.join(root, 'dist-metadata/app/update')
 
 const LOCAL = {
+    '/exercises/kafka-stream-connect': 'lab-guide/hungry-for-more/lab-exercise-direct-kafka.md',
     '/exercises/fundamentals': 'lab-guide/main-exercises/lab-exercise-fundamentals.md',
     '/exercises/integration-hub': 'lab-guide/main-exercises/lab-exercise-integration-hub.md',
     '/exercises/zero-copy-connectors': 'lab-guide/main-exercises/lab-exercise-zero-copy-connectors.md',
@@ -41,6 +42,7 @@ const CLAB = {
     '/exercises/zero-copy-connectors': 'lab-guide/clab/main-exercises/lab-exercise-zero-copy-connectors.md',
     '/exercises/lens-and-document-intelligence': 'lab-guide/clab/extended-exercises/lab-exercise-servicenow-lens-and-document-intelligence.md',
     '/exercises/mcp-server-client': 'lab-guide/clab/extended-exercises/lab-exercise-model-context-protocol-server-client.md',
+    '/exercises/kafka-stream-connect': 'lab-guide/clab/hungry-for-more/lab-exercise-direct-kafka.md',
 }
 const clabBody = Object.entries(CLAB).map(([route, file]) => `    ${JSON.stringify(route)}: ${JSON.stringify(fs.readFileSync(path.join(root, file), 'utf8'))},`).join('\n')
 fs.writeFileSync(path.join(root, 'src/client/content/lab-markdown-clab.ts'),

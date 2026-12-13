@@ -41,7 +41,7 @@ STATUS.md
 # Instance export snapshot (1,928 XML records, 43 MB), not used by the build
 metadata/
 # Local-only annotation GIFs
-assets/
+/assets/
 public/wdf/
 lab-guide/assets/sc_zcc_ba_clone_result.png
 lab-guide/assets/sc_zcc_ba_df_table_result.png
@@ -66,3 +66,19 @@ curlauth.cfg
 # test run folders
 clabs_run/
 demo_run/
+
+# Internal hand-over notes, prompts, scratch files and raw screenshots (may hold credentials or personal details)
+/CLAUDE.md
+/CLAB_HANDOFF*.md
+/CLAB_TAKEOVER_PROMPT*.md
+/ERP_LEFTOVERS_TO_DELETE.md
+/HANDOFF_*.md
+/LAB_RUN_RUNBOOK.md
+/axel_wdf_issues.md
+/aiven_*.png
+/scratch_*.json
+/kafka_lab_screens/
+/kafka_lab_screens_clab/
+/scripts/notify-leo.sh
+# Run deviation logs per instance stay local unless added on purpose (git add -f)
+/demoalectriall*_deviations.md

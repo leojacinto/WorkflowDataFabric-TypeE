@@ -79,10 +79,10 @@ export const CONCLUSION: TocItem[] = [
     { path: '/conclusion/final-activity', title: 'Final Activity' },
 ]
 
-export const HUNGRY_FOR_MORE: TocItem[] = IS_CLAB ? [] : [
+export const HUNGRY_FOR_MORE: TocItem[] = [
     {
         path: '/exercises/kafka-stream-connect',
-        title: 'Lab Exercise: Stream Connect for Apache Kafka Lab',
+        title: 'Lab Exercise: Stream Connect for Direct Kafka',
         difficulty: 'Advanced',
         aiAgents: true,
         duration: '1 hour',
@@ -112,16 +112,12 @@ export const NAV: NavSection[] = [
         items: EXTENDED_EXERCISES,
     },
     { id: 'conclusion', icon: 'flag', title: 'Conclusion', items: CONCLUSION },
-    ...(IS_CLAB
-        ? []
-        : [
-              {
-                  id: 'hungry',
-                  icon: 'rocketship',
-                  title: 'Hungry for more?',
-                  items: HUNGRY_FOR_MORE,
-              } as NavSection,
-          ]),
+    {
+        id: 'hungry',
+        icon: 'rocketship',
+        title: 'Hungry for more?',
+        items: HUNGRY_FOR_MORE,
+    },
     {
         id: 'troubleshooting',
         icon: 'gear',
