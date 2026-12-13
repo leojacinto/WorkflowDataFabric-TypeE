@@ -1,6 +1,8 @@
-# Lab test scripts: kept local on purpose
+# Lab test scripts: allow-listed copy in `lab-test/`
 
-The scripts that build, install, import and test the lab are not in this repository.
+`lab-test/` holds only the scripts `lab-run/run.sh` needs (list in `lab-test/ALLOWLIST.txt`), with local paths and names removed. The rest of the author's folder stays local, as described below.
+
+The full set of scripts that build, install, import and test the lab is not in this repository.
 
 They live in the folder `Forecast-Variance-Lab-Update-Set/` next to this repository on the author's machine, which `.gitignore` excludes.
 

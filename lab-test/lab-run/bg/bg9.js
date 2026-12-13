@@ -1,0 +1,2 @@
+var SC='a4fd2da13bf8be5062f31831a3e45ac9'; var g=new GlideRecord('sys_metadata'); g.setWorkflow(false); g.addQuery('sys_scope',SC); g.addQuery('sys_class_name','sys_aix_widget'); g.query(); var t=0,d=0; while(g.next()){ t++; var w=new GlideRecord('sys_aix_widget'); w.setWorkflow(false); if(!w.get(g.getUniqueValue())){ if(g.deleteRecord()) d++; } }
+var c=new GlideRecord('sys_metadata'); c.setWorkflow(false); c.addQuery('sys_scope',SC); c.addQuery('sys_class_name','sys_aix_widget'); c.query(); gs.info('ORPH2 total='+t+' deleted='+d+' remaining='+c.getRowCount());

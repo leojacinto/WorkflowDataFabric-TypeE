@@ -1,0 +1,3 @@
+var SC='a4fd2da13bf8be5062f31831a3e45ac9'; var m=new GlideRecord('sys_metadata'); m.setWorkflow(false); m.addQuery('sys_scope',SC); m.query(); var tot=0, orph={}, del=0;
+while(m.next()){ tot++; var cls=m.getValue('sys_class_name'); if(cls=='sys_metadata_delete') continue; var c=new GlideRecord(cls); c.setWorkflow(false); if(!c.isValid()) { orph[cls+'(invalid)']=(orph[cls+'(invalid)']||0)+1; continue; } if(!c.get(m.getUniqueValue())){ orph[cls]=(orph[cls]||0)+1; var p=new GlideRecord('sys_metadata'); p.setWorkflow(false); if(p.get(m.getUniqueValue()) && p.deleteRecord()) del++; } }
+gs.info('ORPH3 total='+tot+' deleted='+del+' orphans='+JSON.stringify(orph));
