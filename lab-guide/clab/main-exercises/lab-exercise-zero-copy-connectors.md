@@ -342,19 +342,20 @@ Build Agent adds a tool to the **Forecast Variance \<your initials>** agent that
 
 #### Hands-on: Test the Forecast Variance AI Agent
 
-The **Forecast Variance \<your initials>** agent you built in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md) checks each new expense event. Here you start it by hand from AI Agent Studio, so you can follow each step in the trace log.
+The **Forecast Variance \<your initials>** agent you built in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md) checks each new expense event. Here you start it by hand from AI Agent Studio, so you can follow each step in the decision logs.
 
 **Before you test:** the test processes the event **EXP-2025-IT-002-1007-01**, so that record has to exist. [Open the Expense Transaction Event list](/x_snc_forecast_v_0_expense_transaction_event_list.do) and look for it. If the list shows **No records to display**, create the event again with step 4 of **Hands-on: Flow Execution** in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md), then continue with the steps below. Without the event the agent reports the review as complete but the **Cost center extracted** step fails.
 
-1.  Navigate to All > <mark style="color:green;">**a.)**</mark> type **AI Agent Studio** > <mark style="color:green;">**b.)**</mark> click on **Agentic Solutions**.
+1.  Navigate to All > type **AI Agent Studio** and open it. Click <mark style="color:green;">**a.)**</mark> **Testing** > <mark style="color:green;">**b.)**</mark> **Start manual test**.
 
-    <figure><img src="../.gitbook/assets/sc_mcp_aia_agentic_solutions_nav.png" alt=""><figcaption></figcaption></figure>
-2.  Select the **AI agents** tab, type **Forecast Variance** in **Search** and click your agent **Forecast Variance \<your initials>**. The agent opens as a canvas. Click **Run test**.
-3.  In the **Run a test** dialog, <mark style="color:green;">**a.)**</mark> keep **Single test** selected, under <mark style="color:green;">**b.)**</mark> **Test scenario** pick **Review expense event EXP-2025-IT-002-1007-01** (or type it under **or write your own**) and <mark style="color:green;">**c.)**</mark> click **Run single test**. The event has to exist first; see **Hands-on: Flow Execution** in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md).
+    <figure><img src="../.gitbook/assets/sc_zcc_ba_agent_testing.png" alt=""><figcaption></figcaption></figure>
+2.  On **Test one example of behavior**, <mark style="color:green;">**a.)**</mark> choose the test type **AI agent or workflow**, <mark style="color:green;">**b.)**</mark> search for and pick **Forecast Variance \<your initials>**, <mark style="color:green;">**c.)**</mark> keep the active **Version**, <mark style="color:green;">**d.)**</mark> type **Review expense event EXP-2025-IT-002-1007-01** in **Task** and <mark style="color:green;">**e.)**</mark> click **Continue to test chat response**. The event has to exist first; see **Hands-on: Flow Execution** in [Lab Exercise: Integration Hub](lab-exercise-integration-hub.md).
 
-    <figure><img src="../.gitbook/assets/sc_mcp_aia_run_test_dialog.png" alt=""><figcaption></figcaption></figure>
-4.  The **Trace log** opens on the right and shows each tool as it runs: **Extract Cost Center**, **Search for Cost Center History**, **Search for Expense Transactions History**, **Search for Cost Center Summary** (if you added it) and **Budget Variance Analysis**. Budget Variance Analysis can take a few minutes when the instance is busy. Wait until the test shows **Completed**.
-5.  When the test ends, the answer shows the cost center and vendor, the cost center's monthly budget history, the vendor's earlier transactions, and the **Finance Case** that Budget Variance Analysis created because CC_IT_001 is over budget.
+    <figure><img src="../.gitbook/assets/sc_zcc_ba_agent_manual_test.png" alt=""><figcaption></figcaption></figure>
+3.  The **AI agent decision logs** show each tool as it runs: <mark style="color:green;">**a.)**</mark> the agent on the map, and <mark style="color:green;">**b.)**</mark> **Extract Cost Center**, **Search for Cost Center History**, **Search for Expense Transactions History**, **Search for Cost Center Summary** (if you added it) and **Budget Variance Analysis**. Budget Variance Analysis can take a few minutes when the instance is busy. Wait until the agent shows **Completed**.
+
+    <figure><img src="../.gitbook/assets/sc_zcc_ba_agent_test_run.png" alt=""><figcaption></figcaption></figure>
+4.  When the test ends, the answer shows the cost center and vendor, the cost center's monthly budget history, the vendor's earlier transactions, and the **Finance Case** that Budget Variance Analysis created because CC_IT_001 is over budget.
 
 #### Completion: Verify Finance Case
 
